@@ -215,7 +215,15 @@
     if (pg) pg.value = document.referrer || location.href;
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      if (!form.checkValidity()) { form.classList.add('invalid'); form.reportValidity(); return; }
+      if (!form.checkValidity()) {
+        form.classList.add('invalid');
+        var bad = form.querySelector(':invalid');
+        var lbl = bad && bad.labels && bad.labels[0] ? bad.labels[0].textContent.replace('(opcional)', '').trim() : '';
+        var err = form.querySelector('.err');
+        if (err) err.textContent = lbl ? 'Confira o campo ' + lbl + ' para enviar.' : 'Preencha os campos obrigatórios para enviar.';
+        if (bad) bad.focus();
+        return;
+      }
       var btn = form.querySelector('button[type=submit]');
       btn.disabled = true; btn.firstChild.textContent = 'Enviando ';
       var endpoint = form.getAttribute('data-endpoint');

@@ -463,3 +463,4 @@ em.k { font-style: italic; font-weight: 500; color: var(--teal-ink); }
   .phero.compact h1 { font-size: clamp(32px, 3.8vw, 48px); }
   .phero.compact .jump { margin-top: 20px; }
 }
+.form.invalid .field :invalid { border-color: #B3261E; box-shadow: 0 0 0 3px rgba(179,38,30,.1); }
