@@ -14,5 +14,10 @@ Princípio: as duas inteligências, a de negócios e a artificial. O trabalho co
 - [Sobre](https://gruporaise.com.br/sobre/): por que a Raise existe e trajetória de Thiago Fonseca.
 - [Agendar uma conversa](https://gruporaise.com.br/conversa/)
 
+## InteligêncIA (artigos de Thiago Fonseca)
+- [A padaria da esquina pode decidir melhor que muita empresa grande](https://gruporaise.com.br/artigos/inteligencia-de-negocios-com-ia/): Automatizar deixa a empresa mais rápida. Decidir melhor é outra coisa, e começa na pergunta que se faz antes de usar a ferramenta.
+- [Decisão adiada não fica mais barata](https://gruporaise.com.br/artigos/decisao-adiada-nao-fica-mais-barata/): Em 2018 fechei o escritório da empresa que tinha construído. O erro começou um ano antes, quando tudo ia bem.
+- [A operação cresceu. O time não precisou crescer junto.](https://gruporaise.com.br/artigos/automacao-de-processos-com-ia-cadastro-de-representantes/): Uma análise de cadastro que levava 8 dias úteis passou a levar 15 minutos, e o time ficou com os casos que pedem julgamento.
+
 ## Produtos
 - [Raise Tech](https://gruporaise.com.br/tech/): plataforma para lojas e clínicas (Raise Loja e Raise Clínica).

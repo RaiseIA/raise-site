@@ -221,8 +221,23 @@
       var endpoint = form.getAttribute('data-endpoint');
       var next = form.getAttribute('data-next');
       var go = function () { location.href = next; };
-      if (!endpoint) { go(); return; }
-      fetch(endpoint, { method: 'POST', mode: 'no-cors', body: new FormData(form) }).then(go, go);
+      /* se o envio falhar, o contato não se perde: abre o WhatsApp com os dados preenchidos */
+      var fallback = function () {
+        var f = new FormData(form), t = 'Olá! Vim pelo site da Raise e quero agendar uma conversa.';
+        [['nome', 'Nome'], ['cargo', 'Cargo'], ['empresa', 'Empresa'], ['site', 'Site'], ['email', 'E-mail'], ['telefone', 'WhatsApp'], ['pessoas', 'Pessoas'], ['gancho', 'O que mais trava a operação']].forEach(function (k) {
+          var v = (f.get(k[0]) || '').toString().trim(); if (v) t += '\n' + k[1] + ': ' + v;
+        });
+        location.href = 'https://wa.me/5531991474373?text=' + encodeURIComponent(t);
+      };
+      if (!endpoint) { fallback(); return; }
+      if (endpoint.indexOf('formsubmit.co') !== -1) {
+        fetch(endpoint, { method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(form) })
+          .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+          .then(function (j) { if (j && (j.success === true || j.success === 'true')) go(); else fallback(); })
+          .catch(fallback);
+      } else {
+        fetch(endpoint, { method: 'POST', mode: 'no-cors', body: new FormData(form) }).then(go, fallback);
+      }
     });
   }
 })();
