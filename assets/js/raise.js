@@ -225,26 +225,51 @@
         return;
       }
       var btn = form.querySelector('button[type=submit]');
-      btn.disabled = true; btn.firstChild.textContent = 'Enviando ';
+      var arr = btn.querySelector('.arr');
+      btn.disabled = true; if (arr) arr.style.display = 'none';
+      btn.firstChild.textContent = 'Enviando...';
       var endpoint = form.getAttribute('data-endpoint');
-      var next = form.getAttribute('data-next');
-      var go = function () { location.href = next; };
-      /* se o envio falhar, o contato não se perde: abre o WhatsApp com os dados preenchidos */
-      var fallback = function () {
-        var f = new FormData(form), t = 'Olá! Vim pelo site da Raise e quero agendar uma conversa.';
+      var card = form.closest('.form-card') || form.parentNode;
+      var data = new FormData(form);
+      var nome = ((data.get('nome') || '') + '').trim().split(' ')[0];
+      var waText = function () {
+        var t = 'Olá! Vim pelo site da Raise e quero agendar uma conversa.';
         [['nome', 'Nome'], ['cargo', 'Cargo'], ['empresa', 'Empresa'], ['site', 'Site'], ['email', 'E-mail'], ['telefone', 'WhatsApp'], ['pessoas', 'Pessoas'], ['gancho', 'O que mais trava a operação']].forEach(function (k) {
-          var v = (f.get(k[0]) || '').toString().trim(); if (v) t += '\n' + k[1] + ': ' + v;
+          var v = (data.get(k[0]) || '').toString().trim(); if (v) t += '\n' + k[1] + ': ' + v;
         });
-        location.href = 'https://wa.me/5531991474373?text=' + encodeURIComponent(t);
+        return 'https://wa.me/5531991474373?text=' + encodeURIComponent(t);
       };
-      if (!endpoint) { fallback(); return; }
+      var esc = function (x) { return x.replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+      var done = function () {
+        card.innerHTML = '<div class="sent" role="status" tabindex="-1">' +
+          '<span class="ok" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 26 26"><path d="M6 13.5l4.5 4.5L20 8.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>' +
+          '<h2 class="h-m">Obrigado' + (nome ? ', ' + esc(nome) : '') + '. Recebemos sua mensagem.</h2>' +
+          '<p>Nossa equipe vai entrar em contato pelo WhatsApp ou e-mail para agendar uma conversa de 45 minutos. Se puder, traga suas metas e os números que já acompanha.</p>' +
+          '<a class="tlink" href="/como-trabalhamos/">Enquanto isso, veja como trabalhamos</a></div>';
+        var m = card.querySelector('.sent'); if (m) m.focus({ preventScroll: true });
+        card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      };
+      var fail = function () {
+        btn.disabled = false; if (arr) arr.style.display = '';
+        btn.firstChild.textContent = 'Agendar uma conversa ';
+        var err = form.querySelector('.err');
+        if (err) { err.innerHTML = 'Não conseguimos enviar agora. <a href="' + waText() + '" target="_blank" rel="noopener">Envie pelo WhatsApp</a>, com os dados já preenchidos.'; }
+        form.classList.add('invalid');
+      };
+      if (form.hasAttribute('data-preview')) { done(); return; }
+      if (!endpoint) { fail(); return; }
+      var ctl = window.AbortController ? new AbortController() : null;
+      var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 15000);
+      var opts = { method: 'POST', body: data, signal: ctl ? ctl.signal : undefined };
       if (endpoint.indexOf('formsubmit.co') !== -1) {
-        fetch(endpoint, { method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(form) })
-          .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
-          .then(function (j) { if (j && (j.success === true || j.success === 'true')) go(); else fallback(); })
-          .catch(fallback);
+        opts.headers = { 'Accept': 'application/json' };
+        fetch(endpoint, opts)
+          .then(function (r) { return r.json(); })
+          .then(function (j) { clearTimeout(timer); if (j && (j.success === true || j.success === 'true')) done(); else fail(); })
+          .catch(function () { clearTimeout(timer); fail(); });
       } else {
-        fetch(endpoint, { method: 'POST', mode: 'no-cors', body: new FormData(form) }).then(go, fallback);
+        opts.mode = 'no-cors';
+        fetch(endpoint, opts).then(function () { clearTimeout(timer); done(); }, function () { clearTimeout(timer); fail(); });
       }
     });
   }
