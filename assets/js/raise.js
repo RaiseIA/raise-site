@@ -259,7 +259,7 @@
       if (form.hasAttribute('data-preview')) { done(); return; }
       if (!endpoint) { fail(); return; }
       var ctl = window.AbortController ? new AbortController() : null;
-      var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 15000);
+      var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 12000);
       var opts = { method: 'POST', body: data, signal: ctl ? ctl.signal : undefined };
       if (endpoint.indexOf('formsubmit.co') !== -1) {
         opts.headers = { 'Accept': 'application/json' };
