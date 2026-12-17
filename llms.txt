@@ -1,0 +1,18 @@
+# Raise
+
+> A Raise é uma empresa de inteligência de negócios com IA. Ajuda empresas a entender a própria operação, encontrar onde perdem dinheiro e onde podem crescer, e redesenhar o trabalho com estratégia, dados, automação e agentes de IA. Conduzida por Thiago Fonseca, Founder & CEO, Executivo de Inteligência de Negócios com IA.
+
+Princípio: as duas inteligências, a de negócios e a artificial. O trabalho começa pelo negócio e só depois chega à tecnologia. O primeiro passo de todo cliente é o Raio-X de Inteligência.
+
+## Frentes
+- [Raise Intelligence](https://gruporaise.com.br/inteligencia/): painel de gestão com IA, integração de dados, indicadores, análises e alertas com IA.
+- [Raise Automation](https://gruporaise.com.br/automacao/): automação de processos com agentes de IA, integrações entre sistemas.
+- [Raise Growth](https://gruporaise.com.br/growth/): estratégia de crescimento B2B, go-to-market, pipeline e revenue operations.
+
+## Método e empresa
+- [Como trabalhamos](https://gruporaise.com.br/como-trabalhamos/): Ciclo das Duas Inteligências (Mapear, Enxergar, Redesenhar, Potencializar) e Raio-X de Inteligência.
+- [Sobre](https://gruporaise.com.br/sobre/): por que a Raise existe e trajetória de Thiago Fonseca.
+- [Agendar uma conversa](https://gruporaise.com.br/conversa/)
+
+## Produtos
+- [Raise Tech](https://gruporaise.com.br/tech/): plataforma para lojas e clínicas (Raise Loja e Raise Clínica).

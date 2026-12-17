@@ -1,4 +1,25 @@
 User-agent: *
 Allow: /
+Disallow: /propostas/
 
-Sitemap: https://raise-thiagofonseca.netlify.app/sitemap.xml
+User-agent: GPTBot
+Allow: /
+Disallow: /propostas/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /propostas/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /propostas/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /propostas/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /propostas/
+
+Sitemap: https://gruporaise.com.br/sitemap.xml
